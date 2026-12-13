@@ -30,7 +30,7 @@ def load_config():
         "best_accuracy": 0.8772,
         "input_size": [256, 256],
         "depth_map_size": [32, 32],
-        "face_detector": "haar",
+        "face_detector": "mtcnn+haar",
         "device": "cpu"
     }
     if os.path.exists(CONFIG_PATH):
@@ -46,7 +46,7 @@ def load_config():
         default_config["weights_path"] = os.path.normpath(os.path.join(CURRENT_DIR, default_config["weights_path"]))
 
     default_config["model_type"] = "CDCNpp"
-    default_config["face_detector"] = "haar"
+    default_config["face_detector"] = "mtcnn+haar"
 
     return default_config
 
@@ -59,7 +59,7 @@ def save_config(cfg):
 
 # Initialize components
 app_config = load_config()
-detector = FaceDetector()
+detector = FaceDetector(device=app_config.get("device", "cpu"))
 inferencer = CDCNInferencer(
     weights_path=app_config["weights_path"],
     theta=app_config.get("theta", 0.7),
@@ -90,7 +90,7 @@ def get_config():
         "status": "success",
         "config": app_config,
         "metadata": inferencer.metadata,
-        "active_detector": "OpenCV Haar Cascade"
+        "active_detector": "MTCNN + OpenCV Haar Cascade (Hybrid)"
     }
 
 @app.post("/api/config")

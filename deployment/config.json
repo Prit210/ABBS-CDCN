@@ -6,6 +6,6 @@
   "best_accuracy": 0.8772,
   "input_size": [256, 256],
   "depth_map_size": [32, 32],
-  "face_detector": "haar",
+  "face_detector": "mtcnn+haar",
   "device": "cpu"
 }

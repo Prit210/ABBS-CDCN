@@ -33,7 +33,8 @@ deployment 2/
 ├── weights/
 │   └── best_cdcnpp.pth          # 27 MB trained model checkpoint
 ├── modules/
-│   ├── detector.py              # OpenCV Haar Cascade multi-face detector
+│   ├── detector.py              # Hybrid MTCNN + OpenCV Haar Cascade face detector
+│   ├── mtcnn.py                 # Pure-PyTorch MTCNN engine (zero torchvision C++ dependency)
 │   ├── preprocessor.py          # Direct camera crop & tensor normalization
 │   ├── inferencer.py            # CDCN++ depth inference, score & JET heatmap generation
 │   └── __init__.py
@@ -50,9 +51,10 @@ deployment 2/
 1. **Dedicated to `best_cdcnpp.pth`**:
    - Automatically loads and maps weights from `best_cdcnpp.pth` with full layer matching.
    - Preserves training metadata: Epoch 2, Validation Accuracy 87.72%, Optimal Threshold 0.56.
-2. **Direct Camera Feed & Multi-Face Detection**:
-   - Takes raw webcam frames directly from HTML5 video.
-   - Detects all faces using OpenCV Haar Cascade and runs CDCN++ on each face independently.
+2. **Direct Camera Feed & Hybrid Face Detection (MTCNN + Haar)**:
+   - Primary: Deep-learning PyTorch MTCNN captures facial bounding boxes with high precision across varying poses, lighting, and expressions.
+   - Secondary / Fallback: OpenCV Haar Cascade complements MTCNN by catching edge cases, non-overlapping candidate faces, and providing an instant fail-safe fallback.
+   - 100% offline & CPU compatible: Bundled weights in `weights/mtcnn/` require no external network downloads or C++ operator dependencies on Hugging Face Spaces.
 3. **Interactive Threshold Slider (0.00 to 1.00)**:
    - Defaults to the optimal trained threshold (`0.56`).
    - Can be adjusted in real-time between `0.00` and `1.00` with instant verdict updates.

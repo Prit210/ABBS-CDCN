@@ -23,9 +23,18 @@ def test_pipeline():
     print(f"  Checkpoint Metadata: {cfg.get('metadata')}")
 
     # 2. Test POST predict with direct camera frame
-    sample_img = os.path.join(CURRENT_DIR, "..", "data", "test", "0_20230127005314.jpg")
-    if not os.path.exists(sample_img):
-        print(f"[TEST] Warning: Sample image not found at {sample_img}")
+    sample_candidates = [
+        os.path.join(CURRENT_DIR, "..", "data", "test", "0_20230127005314.jpg"),
+        os.path.join(r"D:\Biometrics\project\bio ppt\CDCN.pytorch deployment\data\test\0_20230127005314.jpg"),
+    ]
+    sample_img = None
+    for cand in sample_candidates:
+        if os.path.exists(cand):
+            sample_img = cand
+            break
+
+    if not sample_img:
+        print(f"[TEST] Warning: Sample image not found at candidate locations")
         return
 
     with open(sample_img, "rb") as f:

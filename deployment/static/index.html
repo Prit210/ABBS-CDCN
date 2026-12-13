@@ -21,7 +21,7 @@
     <div class="header-badges">
       <span class="badge primary">MODEL: best_cdcnpp.pth</span>
       <span class="badge" style="border-color: #10b981; color: #34d399;">ACC: 87.72%</span>
-      <span class="badge">DETECTOR: HAAR</span>
+      <span class="badge">DETECTOR: MTCNN + HAAR</span>
       <span class="badge" id="faces-count-badge">0 face(s)</span>
       <span class="badge" id="latency-badge">0 ms</span>
       <button class="btn-secondary" id="btn-settings" title="Model & Threshold Parameters">
@@ -125,8 +125,8 @@
 
       <div class="form-group">
         <label>Face Detector</label>
-        <input type="text" value="OpenCV Haar Cascade (Native CPU)" disabled style="opacity: 0.8; cursor: not-allowed;" />
-        <small>Extracts bounding boxes for all faces in the frame.</small>
+        <input type="text" value="MTCNN + OpenCV Haar Cascade (Hybrid)" disabled style="opacity: 0.8; cursor: not-allowed;" />
+        <small>Primary MTCNN deep detector with Haar feature cascade fallback/complement.</small>
       </div>
 
       <div class="modal-footer">
